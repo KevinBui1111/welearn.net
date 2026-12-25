@@ -2,7 +2,7 @@
 
 namespace welearn.net.algo.piece;
 
-internal static class NumReader {
+public static class NumReader {
     private static readonly string[] strDigit = [
         "không ", "một ", "hai ", "ba ", "bốn ", "năm ", "sáu ", "bảy ", "tám ", "chín "
     ];
