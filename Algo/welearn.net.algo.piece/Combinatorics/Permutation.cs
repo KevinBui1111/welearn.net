@@ -3,8 +3,8 @@ using welearn.net.easy;
 namespace welearn.net.algo.piece.Combinatorics;
 
 public class Permutation {
-    private IList<IList<byte>> _result;
-    private byte[] _nums;
+    private IList<IList<byte>> _result = [];
+    private byte[] _nums = [];
 
     private void Prepare(byte[] nums) {
         _result = new List<IList<byte>>();
