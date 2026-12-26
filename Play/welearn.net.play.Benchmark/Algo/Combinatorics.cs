@@ -13,7 +13,7 @@ public class Combinatorics {
 
     [GlobalSetup]
     public void Setup() {
-        _testArray = Enumerable.Range(1, _n).Select(i => (byte)i).ToArray();
+        _testArray = [.. Enumerable.Range(1, _n).Select(i => (byte)i)];
         _permutation = new Permutation();
     }
 

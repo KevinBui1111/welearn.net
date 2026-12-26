@@ -5,11 +5,11 @@ public static class RandomDistribute {
 
     // move from ConsoleCore project, 2022-01-18
     public static void TestRandomDistribute() {
-        (int chance, int gain)[] buckets = {
+        (int chance, int gain)[] buckets = [
             (5, 0),
             (2, 0),
             (3, 0)
-        };
+        ];
         var chanceRatio = buckets.Select(b => b.chance).ToArray();
         var total = chanceRatio.Sum();
 

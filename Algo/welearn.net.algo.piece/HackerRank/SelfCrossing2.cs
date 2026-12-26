@@ -9,15 +9,15 @@ public class SelfCrossing2 {
          */
         // save last 3 segments
         var hSegments = new int[3][];
-        hSegments[0] = new[] { 0, 0, 0 };
+        hSegments[0] = [0, 0, 0];
         var vSegments = new int[3][];
 
-        IOrientedService[] orientedServices = {
+        IOrientedService[] orientedServices = [
             new UpService(vSegments, hSegments),
             new LeftService(vSegments, hSegments),
             new DownService(vSegments, hSegments),
             new RightService(vSegments, hSegments)
-        };
+        ];
 
         var shrunken = false;
 
@@ -108,7 +108,7 @@ public class SelfCrossing2 {
 
         public override bool IsShrunken(Point p) => p.X <= VSegments[1][0];
 
-        public override int[] CreateSegment(Point p, int d) => new[] { p.X, p.Y, p.Y + d };
+        public override int[] CreateSegment(Point p, int d) => [p.X, p.Y, p.Y + d];
 
         public override void UpdateLocation(Point p, int d) => p.Y += d;
 
@@ -128,7 +128,7 @@ public class SelfCrossing2 {
 
         public override bool IsShrunken(Point p) => p.X >= VSegments[1][0];
 
-        public override int[] CreateSegment(Point p, int d) => new[] { p.X, p.Y - d, p.Y };
+        public override int[] CreateSegment(Point p, int d) => [p.X, p.Y - d, p.Y];
 
         public override void UpdateLocation(Point p, int d) => p.Y -= d;
 
@@ -148,7 +148,7 @@ public class SelfCrossing2 {
 
         public override bool IsShrunken(Point p) => p.Y <= HSegments[1][2];
 
-        public override int[] CreateSegment(Point p, int d) => new[] { p.X - d, p.X, p.Y };
+        public override int[] CreateSegment(Point p, int d) => [p.X - d, p.X, p.Y];
 
         public override void UpdateLocation(Point p, int d) => p.X -= d;
 
@@ -168,7 +168,7 @@ public class SelfCrossing2 {
 
         public override bool IsShrunken(Point p) => p.Y >= HSegments[1][2];
 
-        public override int[] CreateSegment(Point p, int d) => new[] { p.X, p.X + d, p.Y };
+        public override int[] CreateSegment(Point p, int d) => [p.X, p.X + d, p.Y];
 
         public override void UpdateLocation(Point p, int d) => p.X += d;
 

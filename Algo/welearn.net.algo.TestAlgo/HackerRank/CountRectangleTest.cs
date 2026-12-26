@@ -19,9 +19,10 @@ public class CountRectangleTest
                 new(11, 11),
             };
 
-            yield return new object[] { points, 3 };
+            yield return [points, 3];
             
-            yield return new object[] { new List<Point>
+            yield return [
+                new List<Point>
             {
                 new(5, 10),
                 new(7, 10),
@@ -36,7 +37,8 @@ public class CountRectangleTest
                 new(11, 5),
                 
                 new(11, 11),
-            }, 9 };
+            }, 9
+            ];
         }
     }
 

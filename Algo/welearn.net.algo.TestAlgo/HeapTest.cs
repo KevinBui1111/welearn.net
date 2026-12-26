@@ -6,20 +6,20 @@ namespace welearn.net.algo.TestAlgo;
 public class HeapTest {
     public static IEnumerable<object[]> ArrayTest {
         get {
-            yield return new object[] { new[] { 1, 3, 6, 5, 9, 8 } };
-            yield return new object[] { new[] { 2, 8, 5, 3, 9, 1 } };
-            yield return new object[] { new[] { 1, 2, 3, 4, 5, 6, 7 } };
-            yield return new object[] { new[] { 7, 6, 5, 4, 3, 2, 1 } };
+            yield return [new[] { 1, 3, 6, 5, 9, 8 }];
+            yield return [new[] { 2, 8, 5, 3, 9, 1 }];
+            yield return [new[] { 1, 2, 3, 4, 5, 6, 7 }];
+            yield return [new[] { 7, 6, 5, 4, 3, 2, 1 }];
 
             var rnd0 = new Random(0);
-            yield return new object[] { GenInts(rnd0) };
+            yield return [GenInts(rnd0)];
             
             yield break;
 
-            int[] GenInts(Random rnd) =>
-                Enumerable.Range(1, rnd.Next(50, 100))
+            int[] GenInts(Random rnd) => [
+                .. Enumerable.Range(1, rnd.Next(50, 100))
                     .Select(_ => rnd.Next(200))
-                    .ToArray();
+            ];
         }
     }
 
@@ -87,7 +87,7 @@ public class HeapTest {
 
     [Fact]
     public void BinHeap() {
-        int[] arr = { 2, 8, 5, 3, 9, 1 };
+        int[] arr = [2, 8, 5, 3, 9, 1];
         var arr1 = (int[])arr.Clone();
         
         Array.Sort(arr, (a, b) => b - a);
@@ -105,7 +105,7 @@ public class HeapTest {
 
     [Fact]
     public void BinHeapMin() {
-        int[] arr = { 2, 8, 5, 3, 9, 1 };
+        int[] arr = [2, 8, 5, 3, 9, 1];
         var arr1 = (int[])arr.Clone();
         
         Array.Sort(arr);

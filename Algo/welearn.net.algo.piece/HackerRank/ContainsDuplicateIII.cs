@@ -61,7 +61,7 @@ public class ContainsDuplicateIII {
     }
 
     public static void Test() {
-        int[] a = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 1 };
+        int[] a = [0, 1, 2, 3, 4, 5, 6, 7, 8, 1];
         var indexes = Enumerable.Range(0, a.Length).ToArray();
         Array.Sort(a, indexes);
     }

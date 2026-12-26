@@ -19,7 +19,7 @@ public class MergeKSortedListTest {
             //     ;
             // yield return new object[] { data };
 
-            yield return new object[] {
+            yield return [
                 Enumerable.Range(1, 100_000)
                     .Select(_ => Enumerable.Range(1, rnd19.Next(800, 1000))
                         .Select(_ => rnd19.Next(10_000))
@@ -27,7 +27,7 @@ public class MergeKSortedListTest {
                         .ToArray())
                     .Select(ConvertFromArray)
                     .ToArray()
-            };
+            ];
         }
     }
 
@@ -69,8 +69,8 @@ public class MergeKSortedListTest {
         }
 
         arrayList.Sort();
-        return (ConvertFromArray(arrayList.ToArray()),
-                arrayListNode.ToArray()
+        return (ConvertFromArray([.. arrayList]),
+                [.. arrayListNode]
             );
     }
 

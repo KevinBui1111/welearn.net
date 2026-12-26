@@ -58,30 +58,34 @@ public class FitRect {
     }
 
     private void Preparation(List<Rectangle> rectangles) {
-        _leftSortList = rectangles
-            .OrderBy(r => r.Left)
-            .Select((r, i) => new RectExt(r) { IndexLeft = i })
-            .ToList();
+        _leftSortList = [
+            .. rectangles
+                .OrderBy(r => r.Left)
+                .Select((r, i) => new RectExt(r) { IndexLeft = i })
+        ];
 
-        _topSortList = _leftSortList
-            .OrderByDescending(r => r.Top)
-            .ForEach((r, i) => r.IndexTop = i)
-            .ToList();
+        _topSortList = [
+            .. _leftSortList
+                .OrderByDescending(r => r.Top)
+                .ForEach((r, i) => r.IndexTop = i)
+        ];
 
-        _bottomSortList = _leftSortList
-            .OrderBy(r => r.Bottom)
-            .ForEach((r, i) => r.IndexBottom = i)
-            .ToList();
+        _bottomSortList = [
+            .. _leftSortList
+                .OrderBy(r => r.Bottom)
+                .ForEach((r, i) => r.IndexBottom = i)
+        ];
 
         var dummyFirstRect = new RectExt(0, _boundary.Height, 0, _boundary.Height) {
             IndexBottom = _total,
             IndexTop = _total
         };
-        _rightSortList = new List<RectExt> { dummyFirstRect };
-        _rightSortList.AddRange(
-            _leftSortList
+        _rightSortList = [
+            dummyFirstRect,
+
+            .. _leftSortList
                 .OrderBy(r => r.Right)
-        );
+        ];
     }
 
     private int GetTopBlock(RectExt rect) {

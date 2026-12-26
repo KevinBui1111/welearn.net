@@ -42,6 +42,6 @@ public static class ClimbingLeaderBoard {
             res[j--] = rank;
         }
 
-        return res.ToList();
+        return [.. res];
     }
 }

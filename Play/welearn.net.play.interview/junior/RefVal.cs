@@ -9,6 +9,6 @@ public class RefVal {
 
     private static void ProcessList(IList<int> numbers) {
         numbers.Add(36);
-        numbers = numbers.Where(t => t > 10).ToList();
+        numbers = [.. numbers.Where(t => t > 10)];
     }
 }

@@ -15,19 +15,21 @@ public class FitRectTest {
                 "2 4 1 4"
             };
 
-            yield return new object[] { rects, boundary, "1 10", "9 10" };
-            yield return new object[] { rects, boundary, "4 2", "0 10" };
-            yield return new object[] { rects, boundary, "5 2", "4 8" };
-            yield return new object[] { rects, boundary, "7 1", "0 8" };
-            yield return new object[] { rects, boundary, "3 5", "3 5" };
+            yield return [rects, boundary, "1 10", "9 10"];
+            yield return [rects, boundary, "4 2", "0 10"];
+            yield return [rects, boundary, "5 2", "4 8"];
+            yield return [rects, boundary, "7 1", "0 8"];
+            yield return [rects, boundary, "3 5", "3 5"];
 
-            var rects2 = new List<Rectangle>(rects);
-            rects2.AddRange( new List<Rectangle> {
-                "3 4 2 1",
-                "6 8 4 2"
-            });
-            yield return new object[] { rects2, boundary, "1 8", "5 8" };
-            yield return new object[] { rects2, boundary, "7 1", "3 1" };
+            List<Rectangle> rects2 = [
+                .. rects,
+                .. new List<Rectangle> {
+                    "3 4 2 1",
+                    "6 8 4 2"
+                }
+            ];
+            yield return [rects2, boundary, "1 8", "5 8"];
+            yield return [rects2, boundary, "7 1", "3 1"];
         }
     }
 

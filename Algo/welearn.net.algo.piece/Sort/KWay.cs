@@ -23,6 +23,6 @@ public class KWay {
             }
         }
 
-        return result.ToArray();
+        return [.. result];
     }
 }

@@ -2,12 +2,13 @@ namespace welearn.net.algo.piece.HackerRank;
 
 public class MinMaxRiddle {
     // Complete the riddle function below.
-    public static long[] riddle_naive(long[] arr) =>
-        Enumerable.Range(1, arr.Length).Select(i =>
+    public static long[] riddle_naive(long[] arr) => [
+        .. Enumerable.Range(1, arr.Length).Select(i =>
             Enumerable.Range(0, arr.Length - i + 1).Max(j =>
                 arr.Skip(j).Take(i).Min()
             )
-        ).ToArray();
+        )
+    ];
 
     public static long[] riddle_better(long[] arr) {
         // complete this function
@@ -56,7 +57,7 @@ public class MinMaxRiddle {
             wait_stack.Push(i);
         }
 
-        long[] res = Enumerable.Repeat(-999L, arr.Length).ToArray();
+        long[] res = [.. Enumerable.Repeat(-999L, arr.Length)];
         for (int i = 0; i < arr.Length; ++i) {
             int win_size = next[i] - prev[i] - 2;
             res[win_size] = arr[i] > res[win_size] ? arr[i] : res[win_size];

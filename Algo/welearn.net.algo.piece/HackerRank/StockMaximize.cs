@@ -8,7 +8,7 @@ public class StockMaximize {
         // find tip
         int iTip = prices.IndexOf(prices.Max());
         long profit = iTip * (long)prices[iTip] - prices.Take(iTip).Sum(p => (long)p);
-        profit += StockMax_(prices.Skip(iTip + 1).ToList());
+        profit += StockMax_([.. prices.Skip(iTip + 1)]);
         return profit;
     }
 

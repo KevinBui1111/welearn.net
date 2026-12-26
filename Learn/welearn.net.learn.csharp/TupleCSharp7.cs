@@ -56,7 +56,7 @@ internal abstract class TupleCSharp7 {
 
         Console.WriteLine("\n---exchange in array---");
 
-        int[] a = { 1, 2, 3 };
+        int[] a = [1, 2, 3];
         (a[0], a[1], a[2]) = (a[1], a[2], a[0]);
         Console.WriteLine($"array {a[0]} - {a[1]} - {a[2]}"); // 2 - 3 - 1
     }

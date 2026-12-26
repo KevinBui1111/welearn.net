@@ -23,7 +23,7 @@ public static class MaxPointsALine {
                     list.Add(j);
                 }
                 else {
-                    list = new List<int> { j };
+                    list = [j];
                     dicAngle[angle] = list;
                 }
 

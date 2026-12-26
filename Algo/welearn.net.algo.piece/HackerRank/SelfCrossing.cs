@@ -13,7 +13,7 @@ public class SelfCrossing {
          * horizontal segment: xf - xt, y
          * vertical segment:   x, yf - yt
          */
-        List<int[]> hSegments = new(), vSegments = new();
+        List<int[]> hSegments = [], vSegments = [];
 
         for (var i = 0; i < distance.Length; i++) {
             var d = distance[i];
@@ -24,18 +24,18 @@ public class SelfCrossing {
             var seg = Array.Empty<int>();
             switch (direction) {
                 case up:
-                    seg = new[] { curX, curY, curY += d };
+                    seg = [curX, curY, curY += d];
                     break;
                 case down:
-                    seg = new[] { curX, curY - d, curY };
+                    seg = [curX, curY - d, curY];
                     curY -= d;
                     break;
                 case left:
-                    seg = new[] { curX - d, curX, curY };
+                    seg = [curX - d, curX, curY];
                     curX -= d;
                     break;
                 case right:
-                    seg = new[] { curX, curX += d, curY };
+                    seg = [curX, curX += d, curY];
                     break;
             }
 
@@ -72,15 +72,15 @@ public class SelfCrossing {
          */
         // save last 3 segments
         var hSegments = new int[3][];
-        hSegments[0] = new[] { 0, 0, 0 };
+        hSegments[0] = [0, 0, 0];
         var vSegments = new int[3][];
 
-        IOrientedService[] orientedServices = {
+        IOrientedService[] orientedServices = [
             new UpService(vSegments, hSegments),
             new LeftService(vSegments, hSegments),
             new DownService(vSegments, hSegments),
             new RightService(vSegments, hSegments)
-        };
+        ];
 
         var shrunken = false;
 
@@ -171,7 +171,7 @@ public class SelfCrossing {
 
         public override bool IsShrunken(Point p) => p.X <= VSegments[1][0];
 
-        public override int[] CreateSegment(Point p, int d) => new[] { p.X, p.Y, p.Y + d };
+        public override int[] CreateSegment(Point p, int d) => [p.X, p.Y, p.Y + d];
 
         public override Point UpdateLocation(Point p, int d) {
             p.Y += d;
@@ -194,7 +194,7 @@ public class SelfCrossing {
 
         public override bool IsShrunken(Point p) => p.X >= VSegments[1][0];
 
-        public override int[] CreateSegment(Point p, int d) => new[] { p.X, p.Y - d, p.Y };
+        public override int[] CreateSegment(Point p, int d) => [p.X, p.Y - d, p.Y];
 
         public override Point UpdateLocation(Point p, int d) {
             p.Y -= d;
@@ -217,7 +217,7 @@ public class SelfCrossing {
 
         public override bool IsShrunken(Point p) => p.Y <= HSegments[1][2];
 
-        public override int[] CreateSegment(Point p, int d) => new[] { p.X - d, p.X, p.Y };
+        public override int[] CreateSegment(Point p, int d) => [p.X - d, p.X, p.Y];
 
         public override Point UpdateLocation(Point p, int d) {
             p.X -= d;
@@ -240,7 +240,7 @@ public class SelfCrossing {
 
         public override bool IsShrunken(Point p) => p.Y >= HSegments[1][2];
 
-        public override int[] CreateSegment(Point p, int d) => new[] { p.X, p.X + d, p.Y };
+        public override int[] CreateSegment(Point p, int d) => [p.X, p.X + d, p.Y];
 
         public override Point UpdateLocation(Point p, int d) {
             p.X += d;
@@ -414,7 +414,7 @@ public class SelfCrossing {
 
     public static void Test() {
         int x = 5;
-        int[] a = { x += 2, x };
+        int[] a = [x += 2, x];
         Console.WriteLine($"x = {x}, a = {a}");
     }
 }

@@ -5,7 +5,7 @@ internal class ResourceLoading {
     public static void Main() {
         void Problem2(List<Segment> segments)
         {
-            List<PPoint> pPoints = new List<PPoint>();
+            List<PPoint> pPoints = [];
 
             foreach (var sg in segments)
             {
@@ -45,37 +45,37 @@ internal class ResourceLoading {
             }
         }
 
-        Problem(new List<Segment> {
+        Problem([
             new Segment(1.0, 3.0),
             new Segment(2.0, 3.0),
-            new Segment(4.0, 7.0),
-        });
+            new Segment(4.0, 7.0)
+        ]);
 
         Console.WriteLine();
 
-        Problem(new List<Segment> {
+        Problem([
             new Segment(1.0, 3.0),
             new Segment(4.0, 5.0),
             new Segment(4.0, 6.0),
-            new Segment(4.0, 7.0),
-        });
+            new Segment(4.0, 7.0)
+        ]);
 
         Console.WriteLine();
 
-        Problem(new List<Segment> {
+        Problem([
             new Segment(1.0, 3.0),
             new Segment(2.0, 3.5),
-            new Segment(4.0, 7.0),
-        });
+            new Segment(4.0, 7.0)
+        ]);
 
         Console.WriteLine();
 
-        Problem(new List<Segment> {
+        Problem([
             new Segment(1.0, 3.0),
             new Segment(4.0, 7.0),
             new Segment(5.0, 9.5),
-            new Segment(8.0, 11.0),
-        });
+            new Segment(8.0, 11.0)
+        ]);
     }
 }
 

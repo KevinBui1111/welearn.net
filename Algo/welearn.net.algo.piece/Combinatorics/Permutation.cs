@@ -25,7 +25,7 @@ public class Permutation {
     public void Permute(int n) {
         if (n == _nums.Length - 1) {
             // nums.PrintConsole();
-            _result.Add(_nums.ToList());
+            _result.Add([.. _nums]);
             return;
         }
 
@@ -41,7 +41,7 @@ public class Permutation {
     public void PermuteHeap(int n) {
         if (n == 1) {
             // _nums.PrintConsole();
-            _result.Add(_nums.ToList());
+            _result.Add([.. _nums]);
             return;
         }
 
@@ -57,6 +57,6 @@ public class Permutation {
 
 
     public static void PermuteTest() {
-        new Permutation().Permute(new byte[] { 1, 2, 3, 4 });
+        new Permutation().Permute([1, 2, 3, 4]);
     }
 }

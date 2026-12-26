@@ -23,7 +23,7 @@ public static class YieldStatement {
         Console.WriteLine();
 
         Console.WriteLine("TakeWhilePositive");
-        Console.WriteLine(string.Join(" ", TakeWhilePositive(new[] { 2, 3, 4, 5, -1, 3, 4 })));
+        Console.WriteLine(string.Join(" ", TakeWhilePositive([2, 3, 4, 5, -1, 3, 4])));
         // Output: 2 3 4 5
 
         var Seq = Enumerable.Range(1, 10);

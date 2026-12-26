@@ -22,7 +22,7 @@ public class ClimbingLeaderBoardTest {
     [FileData("input09.txt", "output09.txt")]
     [FileData("input10.txt", "output10.txt")]
     public void Test(int[] ranked, int[] player, int[] expected) {
-        var actual = ClimbingLeaderBoard.Ranking(ranked.ToList(), player.ToList());
+        var actual = ClimbingLeaderBoard.Ranking([.. ranked], [.. player]);
         Assert.Equal(expected, actual);
     }
 
@@ -57,7 +57,7 @@ public class ClimbingLeaderBoardTest {
                 .Select(s => Convert.ToInt32(s))
                 .ToArray();
 
-            yield return new object[] { ranked, player, expected };
+            yield return [ranked, player, expected];
         }
     }
 }

@@ -24,12 +24,12 @@ public class LineOverload {
     public static Segment[] AppendLine(int[] appendLine, Segment[] thickLine) {
         if (thickLine.Length == 0)
             // return single line with thick 1
-            return new[] {
+            return [
                 new Segment { From = appendLine[0], Thick = appendLine[1] }
-            };
+            ];
 
         var result = new List<Segment>();
-        int[] prevSeg = { 0, 0 };
+        int[] prevSeg = [0, 0];
         int i = 0;
         // first part
         while (i < thickLine.Length &&
@@ -66,7 +66,7 @@ public class LineOverload {
         if (thickLine[i - 1].From < appendLine[1])
             result.Add(new Segment { From = appendLine[1], Thick = 0 });
 
-        return result.ToArray();
+        return [.. result];
     }
 
     public static Segment[] AppendLine2(int[] appendLine, Segment[] thickLine) {
@@ -87,12 +87,12 @@ public class LineOverload {
             result.AddRange(newSegs);
         }
 
-        return result.ToArray();
+        return [.. result];
     }
 
     public static Segment[] MergeTwoSegment(Segment segMain, Segment seg2) {
         // case: seg2 outside seg 1
-        if (seg2.To <= segMain.From || segMain.To <= seg2.From) return new[] { segMain };
+        if (seg2.To <= segMain.From || segMain.To <= seg2.From) return [segMain];
 
         if (seg2.From <= segMain.From) {
             if (seg2.To < segMain.To) {

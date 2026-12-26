@@ -10,7 +10,7 @@ public class ValidNumberTest {
                          "-90E3", "3e+7", "+6e-1", "53.5e93", "-123.456e789",
                          "1.e1", "1.e-1"
                      }) {
-                yield return new object[] { s, true };
+                yield return [s, true];
             }
 
             foreach (var s in new[] {
@@ -18,7 +18,7 @@ public class ValidNumberTest {
                          "99e2.5", "--6", "-+3", "95a54e53", "+.5e.3", ".e+1",
                          "1.e", "-.e3", ".-4"
                      }) {
-                yield return new object[] { s, false };
+                yield return [s, false];
             }
         }
     }

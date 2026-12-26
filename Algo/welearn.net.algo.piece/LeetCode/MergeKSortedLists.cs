@@ -8,7 +8,7 @@ public class MergeKSortedLists {
         ListNode? root = new(), current = root;
         
         var heap = new BinHeap<ListNode?>(
-            lists.ToArray(),
+            [.. lists],
             (n1, n2) => n1?.val ?? 0 - n2?.val ?? 0
         );
         

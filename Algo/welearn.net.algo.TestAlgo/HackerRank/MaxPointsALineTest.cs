@@ -6,25 +6,25 @@ namespace welearn.net.algo.TestAlgo.HackerRank;
 public class MaxPointsALineTest {
     public static IEnumerable<object[]> MaxPointsData {
         get {
-            yield return new object[] {
+            yield return [
                 new[] {
                     new[] { 1, 1 }, new[] { 2, 2 }, new[] { 3, 3 }
                 },
                 3
-            };
-            yield return new object[] {
+            ];
+            yield return [
                 new[] {
                     new[] { 1, 1 }, new[] { 3, 2 }, new[] { 5, 3 }, new[] { 4, 1 }, new[] { 2, 3 }, new[] { 1, 4 }
                 },
                 4
-            };
-            yield return new object[] {
+            ];
+            yield return [
                 new[] {
                     new[] { 2, 3 }, new[] { 3, 3 }, new[] { -5, 3 }
                 },
                 3
-            };
-            yield return new object[] {
+            ];
+            yield return [
                 new[] {
                     new[] { 7, 3 }, new[] { 19, 19 }, new[] { -16, 3 }, new[] { 13, 17 }, new[] { -18, 1 },
                     new[] { -18, -17 }, new[] { 13, -3 }, new[] { 3, 7 }, new[] { -11, 12 }, new[] { 7, 19 },
@@ -47,9 +47,9 @@ public class MaxPointsALineTest {
                     new[] { 5, -17 }, new[] { 6, -6 }
                 },
                 6
-            };
+            ];
 
-            yield return new object[] {
+            yield return [
                 new HashSet<(int, int)> {
                         (-32, 7), (41, -16), (-35, 0), (33, -11), (30, -17),
                         (19, -5), (-22, 24), (-3, -23), (8, -22), (-50, 47),
@@ -114,28 +114,28 @@ public class MaxPointsALineTest {
                     .Select(p => new[] { p.Item1, p.Item2 })
                     .ToArray(),
                 8
-            };
+            ];
 
             var rnd2 = new Random(2);
-            yield return new object[] {
+            yield return [
                 GeneratePoints(rnd2, 500, 20),
                 19
-            };
-            yield return new object[] {
+            ];
+            yield return [
                 GeneratePoints(rnd2, 300, 30),
                 12
-            };
+            ];
 
             yield break;
 
-            int[][] GeneratePoints(Random rnd, int size, int bound) =>
-                Enumerable.Range(1, size)
+            int[][] GeneratePoints(Random rnd, int size, int bound) => [
+                .. Enumerable.Range(1, size)
                     .Select(_ =>
                         (rnd.Next(-bound, bound), rnd.Next(-bound, bound))
                     )
                     .ToHashSet()
                     .Select(p => new[] { p.Item1, p.Item2 })
-                    .ToArray();
+            ];
         }
     }
 

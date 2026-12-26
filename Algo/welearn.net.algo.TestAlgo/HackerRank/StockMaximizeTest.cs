@@ -8,8 +8,8 @@ public class StockMaximizeTest {
     [InlineData(new[] { 1, 2, 100 }, 197)]
     [InlineData(new[] { 1, 3, 1, 2 }, 3)]
     public void Test(int[] prices, int expected) {
-        var actual = StockMaximize.StockMax_(prices.ToList());
-        var actual2 = StockMaximize.StockMax(prices.ToList());
+        var actual = StockMaximize.StockMax_([.. prices]);
+        var actual2 = StockMaximize.StockMax([.. prices]);
         Assert.Equal(expected, actual);
         Assert.Equal(expected, actual2);
     }

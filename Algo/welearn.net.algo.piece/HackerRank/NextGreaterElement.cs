@@ -101,7 +101,7 @@ public class NextGreaterElement {
          Here's a C# implementation of the nextLargerElement() function:
      */
     public static List<int> NextLargerElementChatGpt(List<int> arr, int N) {
-        List<int> result = new List<int>();
+        List<int> result = [];
         Stack<int> stack = new Stack<int>();
 
         // Initialize the result list with -1 for all elements

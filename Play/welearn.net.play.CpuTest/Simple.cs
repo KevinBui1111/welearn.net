@@ -65,7 +65,7 @@ internal static class Simple {
             var t = Task.Run(() => SubTotalFunc(part.from, part.to));
             tasks.Add(t);
         }
-        Task.WaitAll(tasks.ToArray());
+        Task.WaitAll([.. tasks]);
 
         return tasks.Sum(t => t.Result);
 

@@ -66,11 +66,12 @@ public static class MultiplyStrings {
 
     private static List<int> PartString2(string num, int size) {
         num = new string('0', (4 - num.Length % size) % size) + num;
-        return Enumerable.Range(0, num.Length / size)
-            .Select(i => num.Substring(i * size, size))
-            .Select(int.Parse)
-            .Reverse()
-            .ToList();
+        return [
+            .. Enumerable.Range(0, num.Length / size)
+                .Select(i => num.Substring(i * size, size))
+                .Select(int.Parse)
+                .Reverse()
+        ];
     }
 
     public static void Test() {

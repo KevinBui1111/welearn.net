@@ -8,19 +8,19 @@ public class SelfCrossingTest {
 
     public static IEnumerable<object[]> SelfCrossData {
         get {
-            yield return new object[] { new[] { 1, 1, 3 }, false };
-            yield return new object[] { new[] { 1, 1, 3, 2, 1, 1 }, false };
-            yield return new object[] { new[] { 1, 2, 2, 2 }, false };
-            yield return new object[] { new[] { 1, 1, 2, 1, 1 }, true };
-            yield return new object[] { new[] { 2, 1, 1, 2 }, true };
-            yield return new object[] { new[] { 1, 2, 3, 4 }, false };
-            yield return new object[] { new[] { 1, 1, 1, 2, 1 }, true };
-            yield return new object[] { new[] { 1, 1, 2, 2, 3, 3, 4, 4 }, false };
-            yield return new object[] { new[] { 1, 1, 2, 2, 3, 3, 3, 4 }, true };
+            yield return [new[] { 1, 1, 3 }, false];
+            yield return [new[] { 1, 1, 3, 2, 1, 1 }, false];
+            yield return [new[] { 1, 2, 2, 2 }, false];
+            yield return [new[] { 1, 1, 2, 1, 1 }, true];
+            yield return [new[] { 2, 1, 1, 2 }, true];
+            yield return [new[] { 1, 2, 3, 4 }, false];
+            yield return [new[] { 1, 1, 1, 2, 1 }, true];
+            yield return [new[] { 1, 1, 2, 2, 3, 3, 4, 4 }, false];
+            yield return [new[] { 1, 1, 2, 2, 3, 3, 3, 4 }, true];
 
-            yield return new object[] { Enumerable.Range(1, 100_000).ToArray(), false };
+            yield return [Enumerable.Range(1, 100_000).ToArray(), false];
 
-            yield return new object[] { new[] { 1, 1, 2, 3, 7, 8, 4, 7, 3, 6, 2, 5, 2 }, true };
+            yield return [new[] { 1, 1, 2, 3, 7, 8, 4, 7, 3, 6, 2, 5, 2 }, true];
         }
     }
 
