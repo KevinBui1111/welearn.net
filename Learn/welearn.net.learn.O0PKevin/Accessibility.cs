@@ -3,7 +3,7 @@ using  welearn.net.learn.OOP;
 namespace welearn.net.learn.O0PKevin; 
 
 public class Accessibility {
-    private TopLevelPublicClass _topLevelPublicClass;
+    private TopLevelPublicClass _topLevelPublicClass = new();
     //TopLevelInternalClass b; // can't access
     // TopLevelDefaultInternalClass b // can't access
     public void Access_TopLevelPublicClass() {

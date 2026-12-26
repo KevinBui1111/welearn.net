@@ -90,6 +90,6 @@ public class PrimeTest {
     public void LastPrime() {
         var actual = Prime.LastPrime(4_611_686_014_132_420_609);
         const long expected = 4_611_686_014_132_420_493;
-        Assert.Equal(actual, expected);
+        Assert.Equal(expected, actual);
     }
 }

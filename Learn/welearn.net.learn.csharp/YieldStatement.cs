@@ -69,14 +69,14 @@ public static class YieldStatement {
     //https://stackoverflow.com/a/1779135/836376
     private static IEnumerable<T> TakeAllButLast<T>(this IEnumerable<T> source) {
         var it = source.GetEnumerator();
-        bool hasRemainingItems = false;
+        bool hasRemainingItems;
         bool isFirst = true;
-        T item = default(T);
+        T? item = default;
 
         do {
             hasRemainingItems = it.MoveNext();
             if (hasRemainingItems) {
-                if (!isFirst) yield return item;
+                if (!isFirst) yield return item!;
                 item = it.Current;
                 isFirst = false;
             }
@@ -92,7 +92,7 @@ public static class YieldStatement {
             if (hasRemainingItems = it.MoveNext()) {
                 cache.Enqueue(it.Current);
                 if (cache.Count > n)
-                    yield return cache.Dequeue();
+                    yield return cache.Dequeue()!;
             }
         } while (hasRemainingItems);
     }

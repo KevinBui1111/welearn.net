@@ -13,12 +13,12 @@ public class HeapBm {
         Random
     }
 
-    private Heap _sc;
+    private Heap _sc = new();
 
     [Params(ArrayType.Increase, ArrayType.Decrease, ArrayType.Random)]
     public ArrayType TestArrayType;
 
-    private int[] _testCase;
+    private int[] _testCase = [];
 
     [GlobalSetup]
     public void Setup() {

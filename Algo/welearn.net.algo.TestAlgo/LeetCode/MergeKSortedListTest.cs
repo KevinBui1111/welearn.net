@@ -49,19 +49,19 @@ public class MergeKSortedListTest {
     
     // [Theory]
     [MemberData(nameof(DataTest))]
-    public void MergeKListsListNode(ListNode[] arrays) {
+    public void MergeKListsListNode(ListNode?[] arrays) {
         new MergeKSortedLists().MergeKLists(arrays);
     }
 
     // [Theory]
     [MemberData(nameof(DataTest))]
-    public void MergeKListsListNode3(ListNode[] arrays) {
+    public void MergeKListsListNode3(ListNode?[] arrays) {
         new MergeKSortedLists().MergeKLists3(arrays);
     }
 
-    private static (ListNode expected, ListNode[] input) PrepareListNode(int[]?[] arrays) {
+    private static (ListNode? expected, ListNode?[] input) PrepareListNode(int[]?[] arrays) {
         var arrayList = new List<int>();
-        var arrayListNode = new List<ListNode>();
+        var arrayListNode = new List<ListNode?>();
         foreach (var arr in arrays) {
             if (arr == null) continue;
             arrayList.AddRange(arr);
@@ -74,13 +74,18 @@ public class MergeKSortedListTest {
             );
     }
 
-    private static ListNode ConvertFromArray(int[] arr) {
-        ListNode root = null, current = null;
+    private static ListNode? ConvertFromArray(int[] arr) {
+        ListNode? root = null;
+        ListNode? current = null;
         foreach (var a in arr) {
             var newNode = new ListNode(a);
-            if (root == null) root = current = newNode;
-            else
-                current = current.next = newNode;
+            if (current == null) {
+                root = current = newNode;
+            }
+            else {
+                current.next = newNode;
+                current = newNode;
+            }
         }
 
         return root;

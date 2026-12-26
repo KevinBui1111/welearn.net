@@ -2,7 +2,7 @@
 
 // move from ConsoleCore project, 2020-03-13 - 26
 internal class User {
-    public string Name { get; set; }
+    public string Name { get; set; } = string.Empty;
     public int Age { get; set; }
 
     public void Deconstruct(out string lastName, out int age) => (lastName, age) = (Name, Age);

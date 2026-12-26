@@ -7,11 +7,11 @@ namespace welearn.net.play.Benchmark.LeetCode;
 [RPlotExporter]
 [MemoryDiagnoser(false)]
 public class SelfCrossingBm {
-    private SelfCrossing _sc;
-    private SelfCrossing2 _sc2;
+    private SelfCrossing _sc = new();
+    private SelfCrossing2 _sc2 = new();
     [Params(0, 1)] public int _n;
 
-    private int[][] _testCase;
+    private int[][] _testCase = [];
 
     [GlobalSetup]
     public void Setup() {

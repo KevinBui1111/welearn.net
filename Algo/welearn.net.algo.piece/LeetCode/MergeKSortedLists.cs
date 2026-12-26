@@ -4,19 +4,19 @@ using welearn.net.algo.piece.Sort;
 namespace welearn.net.algo.piece.LeetCode;
 
 public class MergeKSortedLists {
-    public ListNode MergeKLists(ListNode?[] lists) {
-        ListNode root = new(), current = root;
+    public ListNode? MergeKLists(ListNode?[] lists) {
+        ListNode? root = new(), current = root;
         
-        var heap = new BinHeap<ListNode>(
-            lists.Where(a => a != null).ToArray(),
-            (n1, n2) => n1.val - n2.val
+        var heap = new BinHeap<ListNode?>(
+            lists.ToArray(),
+            (n1, n2) => n1?.val ?? 0 - n2?.val ?? 0
         );
         
         while (!heap.IsEmpty) {
             var max = heap.Peek();
 
-            var next = max.next;
-            current.next = current = max;
+            var next = max?.next;
+            current?.next = current = max;
 
             if (next != null) // not reach last
                 heap.UpdateRoot(next);
@@ -30,7 +30,7 @@ public class MergeKSortedLists {
     }
 
     //https://leetcode.com/problems/merge-k-sorted-lists/solutions/3232932/very-simple-priorityqueue-solution-beats-83/
-    public ListNode MergeKLists3(ListNode[] lists) {
+    public ListNode? MergeKLists3(ListNode?[] lists) {
         var pq = new PriorityQueue<ListNode, int>();
 
         foreach (var node in lists)

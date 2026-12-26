@@ -9,12 +9,13 @@ public class ListNode {
         this.next = next;
     }
 
-    public static bool Equals(ListNode node1, ListNode node2) {
+    public static bool Equals(ListNode? node1, ListNode? node2) {
         while (true) {
-            if (node1 == null && node2 != null) return false;
-            if (node2 == null && node1 != null) return false;
-            if (node2 == null && node1 == null) return true;
-            if (node1.val != node2.val) return false;
+            if (node1 is null || node2 is null)
+              return node1 == node2;
+            
+            if (node1.val != node2.val)
+              return false;
             
             node1 = node1.next;
             node2 = node2.next;

@@ -1,7 +1,7 @@
 namespace welearn.net.algo.piece;
 
 public class LangfordPairing_v2{
-    private int[] _lots;
+    private int[] _lots = [];
     private int _numInput;
     private int _maxFirst;
     private bool _firstMiddle;

@@ -5,7 +5,7 @@ namespace welearn.net.algo.piece.HackerRank;
 public class RotateList {
     //https://leetcode.com/problems/rotate-list/description/
 
-    public static ListNode RotateRight(ListNode head, int k) {
+    public static ListNode? RotateRight(ListNode? head, int k) {
         // l = 5
         // k =1, 2,3,4   5
         // 1 - 2 - 3 - 4 - 5

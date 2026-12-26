@@ -7,8 +7,8 @@ public record /*class*/ Marble (int Size, ConsoleColor Color);
 public record struct Card (int Form, int Type);
 public record PersonRecord
 {
-    public string FirstName { get; set; }
-    public string LastName { get; set; }
+    public string FirstName { get; set; } = string.Empty;
+    public string LastName { get; set; } = string.Empty;
 };
 
 public class RecordCs9 {

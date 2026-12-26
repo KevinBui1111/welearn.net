@@ -24,7 +24,7 @@ internal class TopLevelInternalClass {
 }
 
 public class TopLevelPublicClass {
-    public string Name { get; set; }
+    public string Name { get; set; } = string.Empty;
     public int Number { get; set; }
 
     internal int InternalAge { get; set; }
